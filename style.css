@@ -1,0 +1,121 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px;
+    background: linear-gradient(120deg, #f6d365 0%, #fda085 70%, #a1c4fd 100%);
+    min-height: 100vh;
+}
+.search-section {
+    text-align: center;
+    margin-bottom: 35px;
+}
+h1 {
+    color: #2779bd;
+    font-size: 2.3rem;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+input[type="text"] {
+    padding: 12px;
+    width: 300px;
+    border: 1px solid #ddd;
+    border-radius: 16px;
+    font-size: 18px;
+    background: #ffffff;
+    margin-bottom: 8px;
+    outline: none;
+}
+button {
+    padding: 12px 28px;
+    background: #198754;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 700;
+    margin-left: 10px;
+    box-shadow: 0 2px 10px rgba(35,195,245, 0.07);
+    transition: filter .12s;
+}
+button:hover {
+    filter: brightness(1.08);
+}
+#countryInfo {
+    background: #fff;
+    border-radius: 1.3rem;
+    padding: 38px 38px;
+    min-height: 220px;
+    box-shadow: 0 6px 32px rgba(52, 152, 219, 0.09);
+    display: none;
+    margin-top: 32px;
+    font-size: 1.1rem;
+}
+.country-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.flag {
+    flex-shrink: 0;
+}
+.flag img {
+    width: 110px;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 7px rgba(33,33,80,.10);
+    border: 2px solid #eee;
+}
+.details {
+    flex: 1;
+}
+.details h2 {
+    margin: 0 0 18px 0;
+    color: #2779bd;
+    font-size: 2rem;
+}
+.detail-item {
+    margin-bottom: 16px;
+    padding: 8px 0;
+    font-size: 1.08rem;
+    border-bottom: 1px solid #eaeaea;
+}
+.detail-item strong {
+    color: #3498db;
+}
+.error {
+    color: #fff;
+    background: #e74c3c;
+    text-align: center;
+    padding: 16px 0;
+    margin-top: 10px;
+    border-radius: 1rem;
+    font-size: 1.15em;
+    font-weight: 600;
+    box-shadow: 0 2px 18px rgba(231,76,60, 0.08);
+}
+.loading {
+    background: #85c1e9;
+    text-align: center;
+    color: #2779bd;
+    padding: 16px 0;
+    margin-top: 12px;
+    border-radius: 13px;
+    font-style: italic;
+}
+@media (max-width:700px) {
+    .country-card {
+        flex-direction: column;
+        align-items: center;
+    }
+    #countryInfo {
+        padding: 18px 10px;
+    }
+    h1 {
+        font-size: 1.5rem;
+        padding: 0;
+    }
+}

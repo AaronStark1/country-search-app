@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="search-section">
+        <h1>Country Search</h1>
+        <input type="text" id="cname" placeholder="Enter Country name (e.g., India)">
+        <button onclick="cFetching()">Search</button>
+    </div>
+    <div id="countryInfo"></div>
+    <script>
+        async function cFetching() {
+            const countryName = document.getElementById('cname').value.trim();
+            const infoDiv = document.getElementById('countryInfo');
+            if (!countryName) {
+                infoDiv.style.display = 'block';
+                infoDiv.innerHTML = '<div class="error">Please enter a country name!</div>';
+                return;
+            }
+            infoDiv.innerHTML = '<p class="loading">Loading...</p>';
+            infoDiv.style.display = 'block';
+            try {
+                const response = await fetch(`https://restcountries.com/v3.1/name/${countryName}?fullText=true`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+                const data = await response.json();
+                if (data.length === 0) {
+                    displayCountry(null);
+                } else {
+                    displayCountry(data);
+                }
+            } catch (error) {
+                infoDiv.innerHTML = `<div class="error">Error fetching data: ${error.message}. Please try again.</div>`;
+            }
+        }
+        function displayCountry(cdata) {
+            const infoDiv = document.getElementById('countryInfo');
+            if (!cdata || cdata.length === 0) {
+                infoDiv.innerHTML = '<div class="error">No country found with that name. Try another search!</div>';
+                return;
+            }
+            const country = cdata[0];
+            const name = country.name.common;
+            const capital = country.capital ? country.capital[0] : 'N/A';
+            const population = country.population.toLocaleString();
+            const region = country.region || 'N/A';
+            const subregion = country.subregion || 'N/A';
+            const languages = country.languages ? Object.values(country.languages).join(', ') : 'N/A';
+            const currencies = country.currencies ? 
+                Object.values(country.currencies).map(curr => `${curr.name} (${curr.symbol || 'N/A'})`).join(', ') : 
+                'N/A';
+            const flagUrl = country.flags.png || country.flags.svg;
+            infoDiv.innerHTML = `
+                <div class="country-card">
+                    <div class="flag">
+                        <img src="${flagUrl}" alt="Flag of ${name}">
+                    </div>
+                    <div class="details">
+                        <h2>${name}</h2>
+                        <div class="detail-item"><strong>Capital:</strong> ${capital}</div>
+                        <div class="detail-item"><strong>Population:</strong> ${population}</div>
+                        <div class="detail-item"><strong>Region:</strong> ${region}</div>
+                        <div class="detail-item"><strong>Subregion:</strong> ${subregion}</div>
+                        <div class="detail-item"><strong>Languages:</strong> ${languages}</div>
+                        <div class="detail-item"><strong>Currencies:</strong> ${currencies}</div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
